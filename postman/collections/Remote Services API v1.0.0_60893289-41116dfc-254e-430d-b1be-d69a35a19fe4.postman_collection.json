@@ -1,0 +1,474 @@
+{
+  "info": {
+    "_postman_id": "41116dfc-254e-430d-b1be-d69a35a19fe4",
+    "name": "Remote Services API v1.0.0",
+    "description": "The Remote Services API is designed to allow external systems to remotely control and interact with specific functions of a vehicle. This API is particularly useful for enabling remote access to vehicles for various purposes such as convenience, security, and pre-emptive climate control.\n\nCurrently, the following key remote actions are supported:\n\n- Get climate settings\n- Set climate settings\n- Lock doors\n- Unlock doors\n    \n\n<img src=\"https://voyager.postman.com/illustration/get-in-touch-postman-hoverboard-illustration.svg\" width=\"240\" height=\"180\">\n\n### Security and Privacy Considerations\n\n- Secure authentication is required to access the API.\n- Actions are logged for security and auditing purposes.\n- Only authorized users or systems can interact with vehicle controls.\n    \n\n### Scalability and Reliability\n\n- Designed to handle a high number of requests with minimal latency.\n- Reliable communication with vehicle systems for real-time control.\n    \n\n### Integration\n\n- API is compatible with various vehicle models and makes.\n- Supports integration with mobile apps and smart home systems.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Climate Settings",
+      "item": [
+        {
+          "name": "Get climate settings",
+          "id": "70cb90f8-5dd7-4430-9284-f7b6ab15e656",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "interior",
+                "climate"
+              ],
+              "variable": [
+                {
+                  "id": "686ab47b-bb18-44cf-9d08-daef1d9b130c",
+                  "key": "vin",
+                  "value": "<string>"
+                }
+              ]
+            },
+            "description": "Gets the current interior climate settings for the connected car. Users must have the remote access feature enabled in their Connected Vehicle account or the action will not be authorized. If the car is off, the system will return the climate settings used in the last session."
+          },
+          "response": [
+            {
+              "id": "08412bfe-87ad-4815-8a8a-0521581d9811",
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "vehicles",
+                    ":vin",
+                    "interior",
+                    "climate"
+                  ],
+                  "variable": [
+                    {
+                      "key": "vin",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"ac\": \"<boolean>\",\n  \"fanspeed\": \"<number>\",\n  \"temp\": \"<string>\"\n}"
+            },
+            {
+              "id": "e25db217-feba-42d6-b7dd-7a1c7f2a8fac",
+              "name": "Unexpected error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "vehicles",
+                    ":vin",
+                    "interior",
+                    "climate"
+                  ],
+                  "variable": [
+                    {
+                      "key": "vin"
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "<string>"
+            }
+          ]
+        },
+        {
+          "name": "Set climate settings",
+          "id": "71e156f5-0e2f-47c2-9cf7-5d38e702510c",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ac\": \"<boolean>\",\n  \"fanspeed\": \"<number>\",\n  \"temp\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "interior",
+                "climate"
+              ],
+              "variable": [
+                {
+                  "id": "45ebda72-517e-457a-a1c1-39dceac47e97",
+                  "key": "vin",
+                  "value": "<string>"
+                }
+              ]
+            },
+            "description": "Sets the climate controls for the connected car. Users must have the remote access feature enabled in their Connected Vehicle account or the action will not be authorized. If the car is on, the settings will be applied immediately. If the car is off, the settings will be saved and used in the next session."
+          },
+          "response": [
+            {
+              "id": "ea258ac6-5ddb-420f-954b-ff4b949d5aaf",
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ac\": \"<boolean>\",\n  \"fanspeed\": \"<number>\",\n  \"temp\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "vehicles",
+                    ":vin",
+                    "interior",
+                    "climate"
+                  ],
+                  "variable": [
+                    {
+                      "key": "vin",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"message\": \"<string>\"\n}"
+            },
+            {
+              "id": "6efdb361-d747-4978-86fc-86774c23fa00",
+              "name": "Unexpected error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ac\": \"<boolean>\",\n  \"fanspeed\": \"<number>\",\n  \"temp\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "vehicles",
+                    ":vin",
+                    "interior",
+                    "climate"
+                  ],
+                  "variable": [
+                    {
+                      "key": "vin",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "<string>"
+            }
+          ]
+        }
+      ],
+      "id": "cf7d2dda-e861-4485-9730-0c3a9691324e",
+      "description": "This folder contains requests related to viewing and updating the climate settings remotely."
+    },
+    {
+      "name": "Doors & Windows",
+      "item": [
+        {
+          "name": "Lock",
+          "id": "fd2bff67-a9c4-48d2-82f6-04d64ba5c2ec",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"doors\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "lock"
+              ],
+              "variable": [
+                {
+                  "id": "df327ee0-52d5-4576-9f6c-638a55231b55",
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlock",
+          "id": "0b8db1c6-5669-48a1-80f2-67587ec175a8",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"doors\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/unlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "unlock"
+              ],
+              "variable": [
+                {
+                  "id": "949f914b-51e6-42c6-b065-acdffb4477a3",
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check status of doors & windows",
+          "id": "14cbb455-aa82-4e17-9638-6f36a2565ff2",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "lock"
+              ],
+              "variable": [
+                {
+                  "id": "71f5bef1-98e1-443e-8194-7c2b41d5b3dd",
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "f81f2e82-1d38-4de5-a6c8-aa022bf2dc7f",
+      "description": "This folder contains requests related to locking and unlocking doors and windows."
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "4a280273-01e9-4d69-ae9f-5b88baa06ecf"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "afb6f42a-d796-47fa-aba0-42a88066e35c"
+      }
+    }
+  ]
+}

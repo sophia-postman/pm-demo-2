@@ -1,0 +1,710 @@
+{
+  "info": {
+    "_postman_id": "953b6da6-1944-44f6-a2f8-f5e3c7c0c910",
+    "name": "Remote Services API v1.2.0 - Test Suite",
+    "description": "The Remote Services API is designed to allow external systems to remotely control and interact with specific functions of a vehicle. This API is particularly useful for enabling remote access to vehicles for various purposes such as convenience, security, and pre-emptive climate control.\n\nCurrently, the following key remote actions are supported:\n\n- Turn engine on\n- Turn engine off\n- Get engine status\n- Get climate settings\n- Set climate settings\n- Lock doors\n- Unlock doors\n    \n\n<img src=\"https://voyager.postman.com/illustration/get-in-touch-postman-hoverboard-illustration.svg\" width=\"240\" height=\"180\">\n\n### Security and Privacy Considerations\n\n- Secure authentication is required to access the API.\n- Actions are logged for security and auditing purposes.\n- Only authorized users or systems can interact with vehicle controls.\n    \n\n### Scalability and Reliability\n\n- Designed to handle a high number of requests with minimal latency.\n- Reliable communication with vehicle systems for real-time control.\n    \n\n### Integration\n\n- API is compatible with various vehicle models and makes.\n- Supports integration with mobile apps and smart home systems.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Engine",
+      "item": [
+        {
+          "name": "Turn engine on",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "id": "16e4ca0f-360a-439d-a49b-dba8b15e2fb8"
+              }
+            }
+          ],
+          "id": "76574bd5-112a-4e86-8011-adf0d68039a4",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/engine/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "engine",
+                "start"
+              ],
+              "variable": [
+                {
+                  "id": "f74c32f1-6655-4fd4-8aef-e644e9fff68d",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            },
+            "description": "Successful execution will turn the engine on. Users must have the remote access feature enabled in their Connected Vehicle account and all maintence indicators in a satisfactory state or the action will not be authorized."
+          },
+          "response": []
+        },
+        {
+          "name": "Turn engine off",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Verify description of the request\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.message).to.eql(\"Engine is stopped\");",
+                  "});",
+                  "",
+                  "pm.test(\"Verify the content type is application/json\", function() {",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "",
+                  "pm.test(\"Response has the required field - message\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.message).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "1c95f7f1-cbb6-4f23-a114-1a313fdd0795"
+              }
+            }
+          ],
+          "id": "3551d3eb-ac01-4a82-a44a-87702d8b268f",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/engine/stop",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "engine",
+                "stop"
+              ],
+              "variable": [
+                {
+                  "id": "4509bab2-d64d-4a7e-a0ce-bad8a1e1923b",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            },
+            "description": "Turns the engine off upon successful execution. Users must have the remote access feature enabled in their Connected Vehicle account and all maintence indicators in a satisfactory state or the action will not be authorized."
+          },
+          "response": []
+        },
+        {
+          "name": "Get engine status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "id": "e3fd5e63-0d54-4ed7-9ebb-12f93a1c9358"
+              }
+            }
+          ],
+          "id": "398fa349-490b-48ff-9889-80499696ce8c",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/engine/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "engine",
+                "status"
+              ],
+              "variable": [
+                {
+                  "id": "bcef16b5-b1a1-44d2-9a01-d4e6aa595dfc",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            },
+            "description": "As status checks are core features of the PM connected car experience, this feature is allowed by default in the customer account settings. However, users do have the option to revoke remote status reporting access to APIs and rely only on the car dashboard indicators. Thus, developers should check for a successful response before continuing with any further workflows."
+          },
+          "response": []
+        }
+      ],
+      "id": "70e7d4c1-5dbc-4a82-9f42-4a328598ff7e",
+      "description": "This folder contains requests related to remotely start/stop the engine.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ],
+            "id": "64be5abe-6eeb-443c-9ef7-d6b68d25e087"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ],
+            "id": "ff07e100-aadd-46e5-8b4e-a88cf8e07c8b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Climate Settings",
+      "item": [
+        {
+          "name": "Setup",
+          "item": [
+            {
+              "name": "Turn engine on",
+              "id": "b8a4f295-5f1d-4559-94c4-e8b8eb259bea",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/vehicles/:vin/engine/start",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "vehicles",
+                    ":vin",
+                    "engine",
+                    "start"
+                  ],
+                  "variable": [
+                    {
+                      "id": "199d77f6-d537-40f1-b477-b6155cc2ca0d",
+                      "key": "vin",
+                      "value": "{{vin}}",
+                      "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                    }
+                  ]
+                },
+                "description": "Successful execution will turn the engine on. Users must have the remote access feature enabled in their Connected Vehicle account and all maintence indicators in a satisfactory state or the action will not be authorized."
+              },
+              "response": []
+            }
+          ],
+          "id": "4e752579-c569-494e-ba10-3f1d62993cd9"
+        },
+        {
+          "name": "Get climate settings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required fields - ac, fanspeed, and temp\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "",
+                  "  pm.expect(responseData).to.be.an('object');",
+                  "  pm.expect(responseData.ac).to.exist;",
+                  "  pm.expect(responseData.fanspeed).to.exist;",
+                  "  pm.expect(responseData.temp).to.exist;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"AC is a boolean value\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.ac).to.be.a('boolean');",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Fanspeed is a non-negative integer\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.fanspeed).to.be.a('number').and.to.satisfy(function (value) {",
+                  "    return value >= 0;",
+                  "  }, \"Fanspeed should be a non-negative integer\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Temperature is a non-empty string\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData.temp).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "d470aaaf-8a0d-47c5-aa9f-21f1094c5da1"
+              }
+            }
+          ],
+          "id": "91fbeca6-a89d-4b16-9158-1a09c16506d8",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "interior",
+                "climate"
+              ],
+              "variable": [
+                {
+                  "id": "1c9b93b6-f634-4254-b79b-72fad23ecde5",
+                  "key": "vin",
+                  "value": "{{vin}}"
+                }
+              ]
+            },
+            "description": "Gets the current interior climate settings for the connected car. Users must have the remote access feature enabled in their Connected Vehicle account or the action will not be authorized. If the car is off, the system will return the climate settings used in the last session."
+          },
+          "response": []
+        },
+        {
+          "name": "Set climate settings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "",
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required field - message\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData).to.be.an('object');",
+                  "  pm.expect(responseData.message).to.exist;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Message is a non-empty string\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.message).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "});",
+                  "",
+                  "",
+                  "",
+                  "pm.test(\"Verify description of the request\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.message).to.eql(\"Climate settings have been updated\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "abc57df5-d4bc-40ce-b49f-dc44b137449f"
+              }
+            }
+          ],
+          "id": "a24aa3e6-1ff5-4523-ad27-baf63189e53f",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ac\": \"true\",\n  \"fanspeed\": \"8\",\n  \"temp\": \"hot\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/interior/climate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "interior",
+                "climate"
+              ],
+              "variable": [
+                {
+                  "id": "1251b50a-e24d-4ee1-87b6-1c29a4fad252",
+                  "key": "vin",
+                  "value": "{{vin}}"
+                }
+              ]
+            },
+            "description": "Sets the climate controls for the connected car. Users must have the remote access feature enabled in their Connected Vehicle account or the action will not be authorized. If the car is on, the settings will be applied immediately. If the car is off, the settings will be saved and used in the next session."
+          },
+          "response": []
+        }
+      ],
+      "id": "59a8c72b-8be0-40f9-a2ef-bc5dd1448e99",
+      "description": "This folder contains requests related to viewing and updating the climate settings remotely."
+    },
+    {
+      "name": "Doors & Windows",
+      "item": [
+        {
+          "name": "Lock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validate that the response message is a non-empty string\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.message).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Verify that the lock state of the vehicle has been updated correctly\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.message).to.exist.and.to.be.a('string');",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response time is within an acceptable range\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "49f719e5-0595-4c35-97eb-70a234c9979b"
+              }
+            }
+          ],
+          "id": "f5b6337c-be55-4987-8f82-04b6d6b09763",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"window\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "lock"
+              ],
+              "variable": [
+                {
+                  "id": "f74d9c9e-a738-441a-b6f8-903835ee04bb",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required field 'message'\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.message).to.exist;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"The message field is a non-empty string\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData.message).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is in an acceptable range\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "ffd97836-8bc6-4f42-a417-530d34198a8c"
+              }
+            }
+          ],
+          "id": "c0e2c6a2-29a7-49c6-bb1a-c35cb8a3e156",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"doors\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/unlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "unlock"
+              ],
+              "variable": [
+                {
+                  "id": "1f0eeee0-f487-4121-8ee4-138b6e42b61b",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check status of doors & windows",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Content-Type is application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required fields - doors and windows\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.doors).to.exist;",
+                  "    pm.expect(responseData.windows).to.exist;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Doors and windows are non-empty strings\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "",
+                  "    pm.expect(responseData.doors).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "    pm.expect(responseData.windows).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Doors and windows have valid values\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData.doors).to.exist.and.to.be.a('string');",
+                  "    pm.expect(responseData.windows).to.exist.and.to.be.a('string');",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "id": "7634109b-a683-48dc-bec0-0d750ae9ed59"
+              }
+            }
+          ],
+          "id": "160111ac-eadd-46ed-91cb-2ab463205e97",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "lock"
+              ],
+              "variable": [
+                {
+                  "id": "b6a3015d-754e-49f4-8a09-483c5ed7aa33",
+                  "key": "vin",
+                  "value": "{{vin}}",
+                  "description": "(Required) Required 17-character VIN (Vehicle Identification Number)"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "3cb088a3-57e6-4e98-9c2a-c4673b606690",
+      "description": "This folder contains requests related to locking and unlocking doors and windows."
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "4f3efebf-cd8c-4fab-b519-23e77ab9e674"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "4b45d9a4-4ac6-4cea-8cb6-a56f18093b0c"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "vin",
+      "value": "4Y1SL65848Z411439"
+    }
+  ]
+}

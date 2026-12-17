@@ -1,0 +1,416 @@
+{
+  "info": {
+    "_postman_id": "07c07f40-48fc-4262-a9b8-3c2f7e653200",
+    "name": "Vehicle Status",
+    "description": "The VehicleStatus API is tailored to provide real-time data and diagnostics for vehicles. It allows users to track their vehicle's location, monitor odometer readings, check fuel levels, and understand engine health metrics, supporting effective vehicle management and maintenance.\n\nKey features:\n\n- Odometer readings\n- Battery status\n    \n\n<img src=\"https://voyager.postman.com/illustration/testing-tech-postman-illustration.svg\" width=\"230\" height=\"173\">\n\n## Security and Privacy\n\n- The API incorporates robust bearer-token authentication to ensure data security and privacy.\n- Data encryption is employed to protect sensitive vehicle information.\n    \n\n## Scalability and Reliability\n\n- Built to handle a significant volume of requests across a wide range of vehicles.\n- Ensures high reliability and uptime for continuous vehicle monitoring.\n    \n\n## Integration\n\n- Designed for seamless integration with various vehicle systems and telematics platforms.\n- Offers standardized data formats for easy consumption by external systems.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get odometer status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "id": "0b112983-4d6c-4e4d-96ba-08313d2c7835"
+          }
+        }
+      ],
+      "id": "61e86864-e3ab-4e3d-884a-29fc6b6dbb99",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/vehicles/:vin/status/odometer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "vehicles",
+            ":vin",
+            "status",
+            "odometer"
+          ],
+          "variable": [
+            {
+              "id": "d9c7cdd1-00f4-4b54-9cc6-7e88e382d878",
+              "key": "vin",
+              "value": "4Y1SL65848Z411439",
+              "description": "(Required) Vehicle Identification Number"
+            }
+          ]
+        },
+        "description": "Tihs endpoint provides the latest odometer reading of the vehicle.\n\nIt makes an HTTP GET request to retrieve the odometer status of a vehicle with a specific VIN. The request does not include a request body.\n\nThe response will include the odometer reading in kilometers and miles."
+      },
+      "response": [
+        {
+          "id": "68ab0181-273b-4ffd-9707-d17523e948e1",
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/odometer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "odometer"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{ \n\"km\": 100000, \n\"miles\": 62000 \n}"
+        },
+        {
+          "id": "c1e79b2f-b0ee-406b-aca1-3671d7f8395b",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/odometer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "odometer"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "JH4DA1750HS018437"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "Unexpected error occurred"
+        }
+      ]
+    },
+    {
+      "name": "Get battery status",
+      "id": "3c0dccf7-5646-42d0-893c-086c5b7d4433",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/vehicles/:vin/status/battery",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "vehicles",
+            ":vin",
+            "status",
+            "battery"
+          ],
+          "variable": [
+            {
+              "id": "d4b89942-064e-4ecf-ae92-5d70a3f807c8",
+              "key": "vin",
+              "value": "4Y1SL65848Z411439",
+              "description": "(Required) Vehicle Identification Number"
+            }
+          ]
+        },
+        "description": "This endpoint retrieves the current battery health status of a vehicle identified by its VIN (Vehicle Identification Number).\n\nThe response will contain the following fields:\n\n- `cca` (integer): Cold Cranking Amperes of the battery.\n- `charging` (boolean): Indicates if the battery is currently charging.\n- `health` (string): Represents the health status of the battery.\n- `install` (string): Date and time of battery installation.\n- `overvolt` (boolean): Indicates if the battery has experienced overvoltage.\n- `type` (string): Type of the battery.\n- `voltage` (float): Voltage of the battery."
+      },
+      "response": [
+        {
+          "id": "c9780b06-f3c4-42ab-98fe-6e1757e0b516",
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/battery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "battery"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{ \n\"cca\": 771, \n\"charging\": false, \n\"health\": \"fair\", \n\"install\": \"2022-07-12T14:38:32.793Z\", \n\"overvolt\": false, \n\"type\": \"lithium-ion\", \n\"voltage\": 218.48 \n}"
+        },
+        {
+          "id": "9568e3ac-f9c4-40c9-8579-1c29af2b203f",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/battery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "battery"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "JH4DA1750HS018437"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "Unexpected error occurred"
+        }
+      ]
+    },
+    {
+      "name": "Get engine status",
+      "id": "b52ce172-dce2-4f52-96ad-27e11ae38989",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/vehicles/:vin/engine/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "vehicles",
+            ":vin",
+            "engine",
+            "status"
+          ],
+          "variable": [
+            {
+              "id": "95b21bbf-e982-44b1-9dcf-8ac73dfad354",
+              "key": "vin",
+              "value": "4Y1SL65848Z411439",
+              "description": "(Required) Vehicle Identification Number"
+            }
+          ]
+        },
+        "description": "This endpoint retrieves the current battery health status of a vehicle identified by its VIN (Vehicle Identification Number).\n\nThe response will contain the following fields:\n\n- `cca` (integer): Cold Cranking Amperes of the battery.\n- `charging` (boolean): Indicates if the battery is currently charging.\n- `health` (string): Represents the health status of the battery.\n- `install` (string): Date and time of battery installation.\n- `overvolt` (boolean): Indicates if the battery has experienced overvoltage.\n- `type` (string): Type of the battery.\n- `voltage` (float): Voltage of the battery."
+      },
+      "response": [
+        {
+          "id": "50ce906e-1570-4159-9944-c1d04e87b81d",
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/battery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "battery"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "4Y1SL65848Z411439"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{ \n\"cca\": 771, \n\"charging\": false, \n\"health\": \"fair\", \n\"install\": \"2022-07-12T14:38:32.793Z\", \n\"overvolt\": false, \n\"type\": \"lithium-ion\", \n\"voltage\": 218.48 \n}"
+        },
+        {
+          "id": "2111b905-574f-4d28-b07a-89ddbbb8e69e",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/vehicles/:vin/status/battery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "vehicles",
+                ":vin",
+                "status",
+                "battery"
+              ],
+              "variable": [
+                {
+                  "key": "vin",
+                  "value": "JH4DA1750HS018437"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "Unexpected error occurred"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "031700ba-6aea-4a86-8773-b1f77f6c17d9",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "3467f4e7-954b-4fa9-9f1c-abe32e3c5704",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
